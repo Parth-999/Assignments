@@ -1,0 +1,49 @@
+package com.demo.selflearning;
+
+class Employee {
+
+   
+    private int empId;
+    private String empName;
+    private double salary;
+
+    public void setEmpId(int empId) {
+        this.empId = empId;
+    }
+
+    public void setEmpName(String empName) {
+        this.empName = empName;
+    }
+
+    public void setSalary(double salary) {
+        this.salary = salary;
+    }
+
+    public int getEmpId() {
+        return empId;
+    }
+
+    public String getEmpName() {
+        return empName;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+}
+
+public class Q5_Employee_Encapsulation {
+
+    public static void main(String[] args) {
+
+        Employee emp = new Employee();
+
+        emp.setEmpId(101);
+        emp.setEmpName("Pranav");
+        emp.setSalary(50000);
+
+        System.out.println("Employee ID: " + emp.getEmpId());
+        System.out.println("Employee Name: " + emp.getEmpName());
+        System.out.println("Employee Salary: " + emp.getSalary());
+    }
+}
