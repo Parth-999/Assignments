@@ -1,0 +1,187 @@
+1. Count total no. of employees.
+ans) select count(*) from emp;
++----------+
+| count(*) |
++----------+
+|       30 |
++----------+
+
+2. Determine the maximum and minimum salary.
+ans) select MAX(sal) , MIN(sal) from emp;
++----------+----------+
+| MAX(sal) | MIN(sal) |
++----------+----------+
+|     5000 |      800 |
++----------+----------+
+
+3. Display the count of employees having salary greater than 3000.
+ans) select count(*) from emp where sal>3000;
++----------+
+| count(*) |
++----------+
+|        4 |
++----------+
+
+4. Print department wise count of employees.
+ans) select deptno , count(*) from emp group by deptno;
++--------+----------+
+| deptno | count(*) |
++--------+----------+
+|     10 |        5 |
+|     20 |        8 |
+|     30 |       12 |
+|     50 |        3 |
+|     60 |        2 |
++--------+----------+
+
+5. Display employee details who earn maximum and minimum salary.
+ans)  select * from emp where sal = (Select MAX(sal) from emp) or sal = (Select MIN(sal) from emp);
++-------+-------+--------+----------------+------+------------+------+------+--------+---------+------------+-----------+------------+----------+
+| EMPNO | ENAME | GENDER | JOB            | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME  | PWD       | PHONE      | isActive |
++-------+-------+--------+----------------+------+------------+------+------+--------+---------+------------+-----------+------------+----------+
+|  7369 | SMITH | M      | CLERK          | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE    | a12recmpm | 7032300023 |        0 |
+|  7839 | KING  | M      | PRESIDENT      | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING       | r50mpm    | 7132300081 |        1 |
+|  7840 | FRED  | M      | vice PRESIDENT | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE | a12recmpm | NULL       |        1 |
++-------+-------+--------+----------------+------+------------+------+------+--------+---------+------------+-----------+------------+----------+
+
+6. Print jobwise total salary.
+ans) select job , SUM(sal) from emp group by job;
++---------------------+----------+
+| job                 | SUM(sal) |
++---------------------+----------+
+| Compliance officers |     5250 |
+| Public Relation     |     3500 |
+| CLERK               |    11000 |
+| SALESMAN            |     9525 |
+| MANAGER             |    13675 |
+| ANALYST             |     7750 |
+| PRESIDENT           |     5000 |
+| vice PRESIDENT      |     6000 |
+| Network             |     2000 |
++---------------------+----------+
+
+7. Print department wise maximum salary.
+ans) select deptno , MAX(sal) from emp group by deptno;
++--------+----------+
+| deptno | MAX(sal) |
++--------+----------+
+|     10 |     5000 |
+|     20 |     5000 |
+|     30 |     4150 |
+|     50 |     1750 |
+|     60 |     2000 |
++--------+----------+
+
+8. Print jobwise average salary.
+ans)select job , AVG(sal) from emp group by job;
++---------------------+-----------+
+| job                 | AVG(sal)  |
++---------------------+-----------+
+| Compliance officers | 1750.0000 |
+| Public Relation     | 1750.0000 |
+| CLERK               | 1571.4286 |
+| SALESMAN            | 1587.5000 |
+| MANAGER             | 2735.0000 |
+| ANALYST             | 2583.3333 |
+| PRESIDENT           | 5000.0000 |
+| vice PRESIDENT      | 3000.0000 |
+| Network             | 2000.0000 |
++---------------------+-----------+
+
+9. Print count of employee working in department 20.
+ans) select count(*) from emp where deptno=20;
++----------+
+| count(*) |
++----------+
+|        8 |
++----------+
+
+10. Print count of employee working in department 10 having job as MANAGER..
+ans) select count(*) from emp where deptno=10 and job='MANAGER';
++----------+
+| count(*) |
++----------+
+|        1 |
++----------+
+
+11. Print count of employee working in department 20 having comm as null.
+ans)  select count(*) from emp where deptno=20 and comm IS NULL;
++----------+
+| count(*) |
++----------+
+|        8 |
++----------+
+
+12. Print names of employees working in ACCOUNTS department having maximum salary.
+ans) select e.ename  from emp e JOIN dept d ON e.deptno = d.deptno where d.dname='ACCOUNTING' and e.sal = ( select MAX(e2.sal) from emp e2 JOIN dept d2 on e2.deptno=d2.deptno where d2.dname='ACCOUNTING');
++-------+
+| ename |
++-------+
+| KING  |
++-------+
+
+13. Print employee details having salary less than average salary of MANAGER.
+ans) select ename , job , sal, (select AVG(sal) from emp where job='MANAGER') AS AVG_mgr_Salary from emp where sal <(select AVG(sal) from emp where job='MANAGER');
++----------+---------------------+------+----------------+
+| ename    | job                 | sal  | AVG_mgr_Salary |
++----------+---------------------+------+----------------+
+| GITA     | Compliance officers | 1750 |      2735.0000 |
+| VRUSHALI | Compliance officers | 1750 |      2735.0000 |
+| SHARMIN  | Public Relation     | 1750 |      2735.0000 |
+| BANDISH  | Public Relation     | 1750 |      2735.0000 |
+| SMITH    | CLERK               |  800 |      2735.0000 |
+| THOMAS   | CLERK               | 1750 |      2735.0000 |
+| ALLEN    | SALESMAN            | 1600 |      2735.0000 |
+| WARD     | SALESMAN            | 1250 |      2735.0000 |
+| MARTIN   | SALESMAN            | 1250 |      2735.0000 |
+| CLARK    | MANAGER             | 2450 |      2735.0000 |
+| TURNER   | SALESMAN            | 1500 |      2735.0000 |
+| ADAMS    | CLERK               | 1100 |      2735.0000 |
+| Ruhan    | Network             | 2000 |      2735.0000 |
+| Neel     | vice PRESIDENT      | 1000 |      2735.0000 |
+| JAMES    | CLERK               |  950 |      2735.0000 |
+| GRASS    | SALESMAN            | 2575 |      2735.0000 |
+| MILLER   | CLERK               | 1300 |      2735.0000 |
+| AARUSH   | SALESMAN            | 1350 |      2735.0000 |
+| ALEX     | MANAGER             | 1250 |      2735.0000 |
+| NATASHA  | CLERK               | 1750 |      2735.0000 |
+| SANGITA  | Compliance officers | 1750 |      2735.0000 |
+| SUPRIYA  | ANALYST             | 1750 |      2735.0000 |
++----------+---------------------+------+----------------+
+
+14. Give SQL statement to find the average annual salary per job in each detp.
+15. Count the number of people in the dept 30 who receive a salary and the no.of people who
+receive comm.
+16. Calculate the avg, min and max salary of those groups of employees having the job as
+CLERK or MANAGER.
+17. Display the deptno of departments which have more than one CLERK.
+18. List names and hiredates of employees who were hired in the month of December
+19. List names and hiredate of employees hired in the year 1980
+20. Display names and jobs of the people separated by a hyphen. Capitalize the first character
+of name and job.
+21. List employee numbers, names and hiredates of the people working in the department
+number 20, display the hiredates in the dd/mm/yy format
+22. Find number of months the president has worked for the company.
+23. Find the day of the week on which SMITH joined
+24. Find the time of time of the day in which ADAMS joined
+25. Find day of month on which KING joined
+26. Find out month on which MARTIN joined
+27. Find out which quarter of the year the employees joined. Display their number and names
+as well
+28. Retrieve ANALYST records with the hiredate formatted as – ‘The 3rd of December 1984’
+29. List all names, jobs, and a job classification number, which is to be assigned by you.
+Translate the value started in each job field to a job classification number. This is to be
+
+done as follows-
+A. CLERK
+
+B. MANAGER
+C. PRESIDENT
+D. OTHER
+
+30. Display the length of the longest employees name
+31. Write a query to list the length of service of the employees (of the form n years and m
+months).
+32. How many employees who are joined in 1985.
+33. How many employees joined each month in 1985.
+34. How many employees who are joined in March 1985.
