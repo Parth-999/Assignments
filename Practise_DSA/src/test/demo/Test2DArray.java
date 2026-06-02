@@ -1,0 +1,10 @@
+package test.demo;
+
+public class Test2DArray {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}
